@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Happy Birthday.</title>
+
+    <!-- Tipografías y Confeti -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <!-- Enlace a tu hoja de estilos externa -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Partículas doradas en el fondo -->
+    <div class="particles"></div>
+
+    <main class="story-wrapper">
+
+        <!-- 1. PRESENTACIÓN INICIAL -->
+        <section class="intro-screen">
+        
+            <!-- ESCRIBE SU NOMBRE AQUÍ -->
+            <h1>¡Happy Birthday!<br><em> Mi amor🧡</em></h1>
+            <p class="intro-sub">Un pequeño detalle hecho con todo mi cariño .</p>
+          
+            <div class="scroll-cue">Desliza despacio ↓</div>
+        </section>
+
+        <!-- 2. CARTA CONTINUA (TU MENSAJE) -->
+        <div class="focus-block">
+            <p class="letter-paragraph">
+                <!-- PÁRRAFO 1 -->
+              Hoy quiero recordarte lo importante que eres para mi y lo afortunado que me siento de tenerte. A veces las palabras no son
+              suficientes para expresar todo lo que alguien puede llegar a significar, pero quiero que sepas
+              que tu eres una de las cosas mas bonitas que me ha regalado la vida.
+              Estoy infinitamente agradecido por coincidir contigo, por tener la oportunidad de conocerte y de poder
+              compartir momentos a tu lado. Gracias por cada sonrisa, cada momento, cada detalle y por esa felicidad que 
+              me das simplemente con estar conmigo
+            </p>
+        </div>
+
+        <div class="divider">✦</div>
+
+        <div class="focus-block">
+            <p class="letter-paragraph">
+                <!-- PÁRRAFO 2 -->
+                Espero que en esta nueva vuelta al sol esté llena de bendiciones, alegrias, sueños cumplidos y muchisimos motivos
+                para sonreir. Que la vida te regale todo lo bonito que mereces, porque si alguien merece cosas maravillosas eres tu.
+            </p>
+        </div>
+
+        <div class="divider">✦</div>
+
+        <div class="focus-block">
+            <p class="letter-paragraph">
+                <!-- PÁRRAFO 3 -->
+                Nunca olvides lo grande y valiosa que eres mi vida. Eres una persona increible (Un poquitote enojona jsjs), con 
+                un corazon enorme y una forma muy bonita de ser. No permitas que nadie te haga dudar de lo mucho que vales porque tienes muchisimas
+                cualidades que te hacen una persona unica y especial. Te admiro muchisimo. Gracias por existir, por compartir tu vida conmigo 
+                y llenar mi mundo de luz. TE QUIEROOO!❤️
+        </div>
+
+        <!-- 3. CORAZÓN GRANDE CON FOTOS DE ELLA -->
+        <section class="heart-section focus-block">
+            <h2 class="heart-title">Me encantas demasiado❤️😍</h2>
+            <p class="heart-subtitle">Toca cualquier foto para que puedas verla mas grande</p>
+
+            <div class="heart-grid">
+                <!-- REEMPLAZA LOS ENLACES POR TUS FOTOS (ej: src="foto1.jpg") -->
+                <div class="heart-cell h1" onclick="verFoto(this)"><img src="/Imagenes/1000042427.jpg" alt="Foto 1"></div>
+                <div class="heart-cell h2" onclick="verFoto(this)"><img src="/Imagenes/12122005.jpg"   alt="Foto 2" ></div>
+                <div class="heart-cell h3" onclick="verFoto(this)"><img src="/Imagenes/1000042432.jpg" alt="Foto 3"></div>
+                <div class="heart-cell h4" onclick="verFoto(this)"><img src="/Imagenes/1000042433.jpg" alt="Foto 4"></div>
+                <div class="heart-cell h5" onclick="verFoto(this)"><img src="/Imagenes/1000042435.jpg" alt="Foto 5"></div>
+                <div class="heart-cell h6" onclick="verFoto(this)"><img src="/Imagenes/1000042437.jpg" alt="Foto 6"></div>
+                <div class="heart-cell h7" onclick="verFoto(this)"><img src="/Imagenes/1000042444.jpg" alt="Foto 7"></div>
+                <div class="heart-cell h8" onclick="verFoto(this)"><img src="/Imagenes/1000042445.jpg" alt="Foto 8"></div>
+                <div class="heart-cell h9" onclick="verFoto(this)"><img src="/Imagenes/1000042447.jpg" alt="Foto 9"></div>
+                <div class="heart-cell h10" onclick="verFoto(this)"><img src="/Imagenes/20112026.jpeg"alt="Foto 10"></div>
+                <div class="heart-cell h11" onclick="verFoto(this)"><img src="/Imagenes/12345678.jpeg" alt="Foto 11"></div>
+            </div>
+        </section>
+
+        <!-- 4. FIRMA Y BOTÓN DE CELEBRACIÓN -->
+        <footer class="ending-block focus-block">
+            <p class="letter-paragraph">¡Feliz vida a mi vida❤️!</p>
+            <!-- ESCRIBE TU NOMBRE AQUÍ -->
+            <div class="signature">Con todo mi cariño, vic vaporub</div>
+        </footer>
+
+    </main>
+
+    <!-- VISOR PARA AMPLIAR LA FOTO QUE TOQUE -->
+    <div class="lightbox" id="lightbox" onclick="cerrarFoto()">
+        <img id="lightbox-img" src="" alt="Foto ampliada">
+        <div class="lightbox-close">Cerrar</div>
+    </div>
+
+    <script>
+        const blocks = document.querySelectorAll('.focus-block');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in-focus');
+                } else {
+                    entry.target.classList.remove('in-focus');
+                }
+            });
+        }, {
+            rootMargin: '-10% 0px -10% 0px',
+            threshold: 0.1
+        });
+
+        blocks.forEach(block => observer.observe(block));
+
+        function verFoto(elemento) {
+            const imgSrc = elemento.querySelector('img').src;
+            document.getElementById('lightbox-img').src = imgSrc;
+            document.getElementById('lightbox').style.display = 'flex';
+        }
+
+        function cerrarFoto() {
+            document.getElementById('lightbox').style.display = 'none';
+        }
+
+        function destellos() {
+            confetti({
+                particleCount: 95,
+                spread: 75,
+                origin: { y: 0.7 },
+                colors: ['#d8b47c', '#f7e6c4', '#ffffff', '#ffdf9e']
+            });
+        }
+    </script>
+
+</body>
+</html>
